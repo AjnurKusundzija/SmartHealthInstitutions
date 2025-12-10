@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ispiši recept - Medicinski Portal</title>
-    <link rel="stylesheet" href="medical-staff-styles.css">
-    <link rel="stylesheet" href="ispisi-recept.css">
+    <title>Laboratorijski nalazi - Medicinski Portal</title>
+    <link rel="stylesheet" href="../css/medical-staff-styles.css">
+    <link rel="stylesheet" href="../css/laboratorijski-nalazi.css">
 </head>
 
 <body>
@@ -26,7 +26,7 @@
                 <a href="medical-staff-interface.html" class="nav-link">Nadzorna ploča</a>
                 <a href="#" class="nav-link">Pacijenti</a>
                 <a href="#" class="nav-link">Zakazivanja</a>
-                <a href="#" class="nav-link active">Recepti</a>
+                <a href="#" class="nav-link active">Laboratorija</a>
             </nav>
             <div class="user-info">
                 <div class="notifications">
@@ -34,7 +34,7 @@
                         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
                         <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                     </svg>
-                    <span class="badge">2</span>
+                    <span class="badge">1</span>
                 </div>
                 <div class="user-profile">
                     <div class="user-avatar">
@@ -81,22 +81,22 @@
                     <li class="menu-item active">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
-                            <line x1="12" y1="1" x2="12" y2="23" />
-                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
                         </svg>
-                        Recepti
+                        Laboratorija
                     </li>
                 </ul>
             </div>
             <div class="sidebar-section">
-                <h3>Statistika</h3>
+                <h3>Brzi pregled</h3>
                 <div class="stats-card">
                     <div class="stat-item">
-                        <span class="stat-label">Danas</span>
-                        <span class="stat-value">5</span>
+                        <span class="stat-label">Nalazi danas</span>
+                        <span class="stat-value">4</span>
                     </div>
                     <div class="stat-item">
-                        <span class="stat-label">Na čekanju</span>
+                        <span class="stat-label">Hitno</span>
                         <span class="stat-value">1</span>
                     </div>
                 </div>
@@ -107,84 +107,105 @@
             <section class="section">
                 <div class="section-header">
                     <div>
-                        <h2>Ispiši recept</h2>
-                        <p class="sub-text">Sažetak liječenja bez dodatnog skrolanja</p>
+                        <h2>Sažetak laboratorije</h2>
+                        <p class="sub-text">Pacijent: Emir Softić | Uzorak: Krv</p>
                     </div>
-                    <span class="status-badge active">Pacijent: Emir Softić</span>
+                    <span class="status-badge active">Spremno za pregled</span>
                 </div>
-                <div class="compact-grid">
-                    <div class="input-stack">
-                        <label>Lijek</label>
-                        <input class="input-control" type="text" value="ACE inhibitor">
+                <div class="lab-grid">
+                    <div class="lab-card">
+                        <div class="lab-header">
+                            <span>Hemoglobin</span>
+                            <span class="pill info">g/L</span>
+                        </div>
+                        <p class="lab-value">146</p>
+                        <p class="sub-text">Referenca 140-180</p>
                     </div>
-                    <div class="input-stack">
-                        <label>Doziranje</label>
-                        <input class="input-control" type="text" value="10 mg ujutro">
+                    <div class="lab-card">
+                        <div class="lab-header">
+                            <span>Leukociti</span>
+                            <span class="pill info">10^9/L</span>
+                        </div>
+                        <p class="lab-value">5.8</p>
+                        <p class="sub-text">Referenca 4-10</p>
                     </div>
-                    <div class="input-stack">
-                        <label>Trajanje</label>
-                        <select class="input-control">
-                            <option>30 dana</option>
-                            <option>60 dana</option>
-                            <option>90 dana</option>
-                        </select>
+                    <div class="lab-card">
+                        <div class="lab-header">
+                            <span>Trombociti</span>
+                            <span class="pill info">10^9/L</span>
+                        </div>
+                        <p class="lab-value">210</p>
+                        <p class="sub-text">Referenca 150-400</p>
                     </div>
-                    <div class="input-stack">
-                        <label>Broj pakovanja</label>
-                        <input class="input-control" type="number" value="1">
+                    <div class="lab-card">
+                        <div class="lab-header">
+                            <span>Glukoza</span>
+                            <span class="pill info">mmol/L</span>
+                        </div>
+                        <p class="lab-value warning">6.2</p>
+                        <p class="sub-text">Blago povišeno</p>
+                    </div>
+                    <div class="lab-card">
+                        <div class="lab-header">
+                            <span>Kreatinin</span>
+                            <span class="pill info">umol/L</span>
+                        </div>
+                        <p class="lab-value">92</p>
+                        <p class="sub-text">U referenci</p>
+                    </div>
+                    <div class="lab-card">
+                        <div class="lab-header">
+                            <span>CRP</span>
+                            <span class="pill info">mg/L</span>
+                        </div>
+                        <p class="lab-value success">4</p>
+                        <p class="sub-text">Nizak rizik</p>
                     </div>
                 </div>
             </section>
 
             <section class="section">
                 <div class="section-header">
-                    <h2>Napomena pacijentu</h2>
+                    <h2>Bilješke</h2>
                     <div class="action-row">
-                        <button class="btn btn-outline btn-sm">Otkaži</button>
-                        <button class="btn btn-success btn-sm">Ispiši recept</button>
+                        <button class="btn btn-outline btn-sm">Otvori PDF</button>
+                        <button class="btn btn-success btn-sm">Pošalji u karton</button>
                     </div>
                 </div>
-                <div class="note-card">
-                    <textarea class="note-area" rows="3"
-                        placeholder="Upute">Uzimati u isto vrijeme, mjeriti tlak svako jutro, kontaktirati ljekara ako se jave vrtoglavica ili kašalj.</textarea>
-                </div>
-                <div class="pill-row top-gap">
-                    <span class="pill info">Elektronski potpis</span>
-                    <span class="pill warning">Kontrola za 30 dana</span>
+                <div class="compact-grid">
+                    <div class="note-card">
+                        <h4>Sumarno</h4>
+                        <p class="sub-text">Nalaz uredan uz blago povišen nivo glukoze. Preporučiti OGTT i kontrolu za
+                            30 dana.</p>
+                    </div>
+                    <div class="note-card">
+                        <h4>Preporuke</h4>
+                        <div class="pill-row">
+                            <span class="pill warning">Kontrola glukoze</span>
+                            <span class="pill info">Savjetovanje o ishrani</span>
+                        </div>
+                        <p class="sub-text">Povećati unos vode, jutarnje mjerenje prije doručka.</p>
+                    </div>
                 </div>
             </section>
 
             <section class="section">
                 <div class="section-header">
-                    <h2>Interakcije i dostava</h2>
-                    <span class="status-badge monitoring">Provjera prije slanja</span>
+                    <h2>Historija nalaza</h2>
+                    <span class="status-badge monitoring">Zadnjih 6 mjeseci</span>
                 </div>
-                <div class="compact-grid">
+                <div class="history-grid">
                     <div class="note-card">
-                        <h4>Interakcije</h4>
-                        <p class="sub-text">Nema kritičnih interakcija za trenutnu terapiju.</p>
-                        <div class="pill-row">
-                            <span class="pill success">Sigurno</span>
-                            <span class="pill info">Ažurirano 14:05</span>
-                        </div>
+                        <h4>Krvi - 15.11</h4>
+                        <p class="sub-text">Svi parametri stabilni, preporuka nastavak praćenja.</p>
                     </div>
                     <div class="note-card">
-                        <h4>Dostava</h4>
-                        <div class="input-stack">
-                            <label>Način preuzimanja</label>
-                            <select class="input-control">
-                                <option>E-recept</option>
-                                <option>Štampani recept</option>
-                            </select>
-                        </div>
-                        <div class="input-stack">
-                            <label>Email pacijenta</label>
-                            <input class="input-control" type="email" placeholder="pacijent@email.com">
-                        </div>
-                        <div class="action-row">
-                            <button class="btn btn-outline btn-sm">Sačuvaj</button>
-                            <button class="btn btn-primary btn-sm">Pošalji</button>
-                        </div>
+                        <h4>Glukoza - 20.10</h4>
+                        <p class="sub-text">Blago povišeno, OGTT zakazan.</p>
+                    </div>
+                    <div class="note-card">
+                        <h4>CRP - 05.10</h4>
+                        <p class="sub-text">Nizak rizik, bez upalnih markera.</p>
                     </div>
                 </div>
             </section>
@@ -225,19 +246,22 @@
                     </div>
                     <div>
                         <p><strong>Emir Softić</strong></p>
-                        <p class="sub-text">MBO: 12345678</p>
+                        <p class="sub-text">47 god | A+</p>
                     </div>
                 </div>
                 <div class="mini-list">
-                    <span>Alergije: Penicilin</span>
-                    <span>Hronično: Hipertenzija</span>
+                    <span>Uzorak: Krv</span>
+                    <span>Prijem: 10.12 u 10:15</span>
+                    <span>Laboratorija: Centralna</span>
                 </div>
             </div>
+
             <div class="widget">
                 <h3>Brze radnje</h3>
                 <div class="quick-actions">
-                    <button class="quick-action-btn">Dodaj drugi lijek</button>
-                    <button class="quick-action-btn">Pošalji e-mail</button>
+                    <button class="quick-action-btn">Štampaj nalaz</button>
+                    <button class="quick-action-btn">Podijeli pacijentu</button>
+                    <button class="quick-action-btn">Dodaj napomenu</button>
                 </div>
             </div>
         </aside>

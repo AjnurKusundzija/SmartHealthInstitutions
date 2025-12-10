@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Novi termin - Medicinski Portal</title>
-    <link rel="stylesheet" href="medical-staff-styles.css">
-    <link rel="stylesheet" href="novi-termin.css">
+    <title>Započni pregled - Medicinski Portal</title>
+    <link rel="stylesheet" href="../css/medical-staff-styles.css">
+    <link rel="stylesheet" href="../css/zapocni-pregled.css">
 </head>
 
 <body>
@@ -25,7 +25,7 @@
             <nav class="nav">
                 <a href="medical-staff-interface.html" class="nav-link">Nadzorna ploča</a>
                 <a href="#" class="nav-link">Pacijenti</a>
-                <a href="#" class="nav-link active">Zakazivanja</a>
+                <a href="#" class="nav-link active">Pregledi</a>
                 <a href="#" class="nav-link">Izvještaji</a>
             </nav>
             <div class="user-info">
@@ -34,7 +34,7 @@
                         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
                         <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                     </svg>
-                    <span class="badge">1</span>
+                    <span class="badge">2</span>
                 </div>
                 <div class="user-profile">
                     <div class="user-avatar">
@@ -61,20 +61,20 @@
                     <li class="menu-item active">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
+                            <path d="M12 2 2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5" />
+                        </svg>
+                        Započni pregled
+                    </li>
+                    <li class="menu-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
                             <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
                             <line x1="16" y1="2" x2="16" y2="6" />
                             <line x1="8" y1="2" x2="8" y2="6" />
                             <line x1="3" y1="10" x2="21" y2="10" />
                         </svg>
-                        Novi termin
-                    </li>
-                    <li class="menu-item">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <line x1="12" y1="1" x2="12" y2="23" />
-                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-                        </svg>
-                        Recept
+                        Termini
                     </li>
                 </ul>
             </div>
@@ -82,12 +82,12 @@
                 <h3>Statistika</h3>
                 <div class="stats-card">
                     <div class="stat-item">
-                        <span class="stat-label">Dana</span>
+                        <span class="stat-label">Pregledi</span>
                         <span class="stat-value">12/15</span>
                     </div>
                     <div class="stat-item">
                         <span class="stat-label">Hitno</span>
-                        <span class="stat-value">1</span>
+                        <span class="stat-value">2</span>
                     </div>
                 </div>
             </div>
@@ -97,83 +97,82 @@
             <section class="section">
                 <div class="section-header">
                     <div>
-                        <h2>Planiraj termin</h2>
-                        <p class="sub-text">Sve ključno stane u jedan ekran</p>
+                        <h2>Start pregleda</h2>
+                        <p class="sub-text">Sažetak vitalnih znakova i simptoma</p>
                     </div>
                     <span class="status-badge active">Pacijent: Emir Softić</span>
                 </div>
                 <div class="compact-grid">
-                    <div class="input-stack">
-                        <label>Tip pregleda</label>
-                        <select class="input-control">
-                            <option>Kontrolni pregled</option>
-                            <option>Prvi pregled</option>
-                            <option>Konzilijarno</option>
-                        </select>
+                    <div class="note-card">
+                        <h4>Vitalni znaci</h4>
+                        <div class="pill-row">
+                            <span class="pill info">BP 145/90</span>
+                            <span class="pill info">Puls 78</span>
+                            <span class="pill info">Temp 36.8</span>
+                        </div>
+                        <p class="sub-text">Blago povišen pritisak, ostalo uredno.</p>
                     </div>
-                    <div class="input-stack">
-                        <label>Datum</label>
-                        <input class="input-control" type="date">
+                    <div class="note-card">
+                        <h4>Simptomi</h4>
+                        <p class="sub-text">Glavobolja povremeno, umor popodne.</p>
                     </div>
-                    <div class="input-stack">
-                        <label>Vrijeme</label>
-                        <input class="input-control" type="time" value="14:30">
+                    <div class="note-card">
+                        <h4>Anamneza</h4>
+                        <p class="sub-text">Hipertenzija 5 godina, nema novih intervencija.</p>
                     </div>
-                    <div class="input-stack">
-                        <label>Trajanje</label>
-                        <select class="input-control">
-                            <option>30 min</option>
-                            <option>45 min</option>
-                            <option>60 min</option>
-                        </select>
+                    <div class="note-card">
+                        <h4>Plan</h4>
+                        <p class="sub-text">Nastaviti terapiju, kontrolisati pritisak 2x dnevno.</p>
+                        <div class="pill-row">
+                            <span class="pill success">Napomena sacuvana</span>
+                        </div>
                     </div>
                 </div>
             </section>
 
             <section class="section">
                 <div class="section-header">
-                    <h2>Napomene</h2>
+                    <h2>Radnje</h2>
                     <div class="action-row">
-                        <button class="btn btn-outline btn-sm">Poništi</button>
-                        <button class="btn btn-success btn-sm">Snimi termin</button>
+                        <button class="btn btn-outline btn-sm">Otkaži</button>
+                        <button class="btn btn-success btn-sm">Započni</button>
                     </div>
                 </div>
-                <div class="note-card">
-                    <textarea class="note-area" rows="3"
-                        placeholder="Dodatne upute...">Ponijeti nalaze laboratorije, mjeriti tlak prije dolaska.</textarea>
+                <div class="pill-row">
+                    <span class="pill warning">Provjeri alergije</span>
+                    <span class="pill info">Laboratorija pregledana</span>
+                    <span class="pill success">Spremno za pregled</span>
                 </div>
-                <div class="pill-row top-gap">
-                    <span class="pill warning">Podsjeti 24h ranije</span>
-                    <span class="pill info">Zaključaj slot</span>
-                </div>
-                <div class="section-header top-gap">
-                    <h2>Raspoloživost</h2>
-                    <span class="status-badge monitoring">Današnji raspored</span>
-                </div>
-                <div class="availability-grid">
-                    <div class="slot-card">
-                        <div class="slot-time">14:30</div>
-                        <div class="slot-status success">Slobodno</div>
-                        <span class="sub-text">Ambulanta 2</span>
-                    </div>
-                    <div class="slot-card">
-                        <div class="slot-time">15:00</div>
-                        <div class="slot-status warning">Rezervisano</div>
-                        <span class="sub-text">Kontrola</span>
-                    </div>
-                    <div class="slot-card">
-                        <div class="slot-time">15:30</div>
-                        <div class="slot-status success">Slobodno</div>
-                        <span class="sub-text">Telemedicina</span>
-                    </div>
-                    <div class="slot-card">
-                        <div class="slot-time">16:00</div>
-                        <div class="slot-status danger">Hitno</div>
-                        <span class="sub-text">Kardiologija</span>
-                    </div>
-                </div>
-            </section>
 
+                <div class="section-header top-gap">
+                    <h2>Dnevni zadaci</h2>
+                    <span class="status-badge monitoring">Vrijeme: 14:10</span>
+                </div>
+                <div class="two-grid">
+                    <div class="note-card">
+                        <h4>Kontrolna lista prije pregleda</h4>
+                        <ul class="checklist">
+                            <li><span class="badge-soft success">✔</span> Vitalni znaci uneseni</li>
+                            <li><span class="badge-soft warning">!</span> Potvrdi alergije</li>
+                            <li><span class="badge-soft info">i</span> Pregledaj ranije nalaze</li>
+                        </ul>
+                    </div>
+                    <div class="note-card">
+                        <h4>Brzi formular</h4>
+                        <div class="input-stack">
+                            <label>Simptom dana</label>
+                            <input class="input-control" type="text" placeholder="npr. vrtoglavica">
+                        </div>
+                        <div class="input-stack">
+                            <label>Napomena</label>
+                            <textarea class="note-area" rows="2" placeholder="Kratka bilješka za tim"></textarea>
+                        </div>
+                        <div class="action-row">
+                            <button class="btn btn-outline btn-sm">Sačuvaj</button>
+                            <button class="btn btn-primary btn-sm">Dodaj u karton</button>
+                        </div>
+                    </div>
+                </div>
 
         </div>
 
@@ -201,18 +200,18 @@
                 </div>
             </div>
             <div class="widget">
-                <h3>Hitni slotovi</h3>
+                <h3>Brzi vodič</h3>
                 <div class="mini-list">
-                    <span>15:15 slobodno</span>
-                    <span>16:00 zauzeto</span>
-                    <span>16:30 slobodno</span>
+                    <span>1. Vitalni znaci</span>
+                    <span>2. Simptomi</span>
+                    <span>3. Terapija</span>
                 </div>
             </div>
             <div class="widget">
                 <h3>Brze radnje</h3>
                 <div class="quick-actions">
-                    <button class="quick-action-btn">Zakaži kontrolu</button>
-                    <button class="quick-action-btn">Otkaži termin</button>
+                    <button class="quick-action-btn">Otvori karton</button>
+                    <button class="quick-action-btn">Pogledaj AI</button>
                 </div>
             </div>
         </aside>
