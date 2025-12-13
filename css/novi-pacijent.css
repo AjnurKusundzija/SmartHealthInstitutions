@@ -27,73 +27,161 @@ body { background: var(--bg-primary); }
 
 .sub-text { color: var(--text-secondary); font-size: 0.85rem; }
 
-.content-area {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    gap: 0.75rem;
-}
-
-.section:last-child {
-    min-height: 220px;
-}
-
-.note-card h4 { margin-bottom: 0.35rem; }
-
-.compact-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-    margin-top: 0.5rem;
-}
-
-.input-stack {
+/* Search Bar */
+.search-bar {
     display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
+    align-items: center;
+    gap: 0.75rem;
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    margin-top: 0.75rem;
+    transition: all 0.3s ease;
 }
 
-.input-stack label {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-}
-
-.input-control {
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 0.6rem 0.75rem;
-    font-size: 0.9rem;
-    background: #fff;
-}
-
-.input-control:focus {
-    outline: none;
+.search-bar:focus-within {
     border-color: var(--primary-color);
     box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
 }
 
-.note-card {
-    background: rgba(255, 255, 255, 0.85);
+.search-bar svg {
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.search-input::placeholder {
+    color: var(--text-secondary);
+}
+
+/* Filter List */
+.filter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.filter-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.2s;
+    font-size: 0.85rem;
+}
+
+.filter-item:hover {
+    background: var(--bg-primary);
+}
+
+.filter-item input[type="checkbox"] {
+    cursor: pointer;
+}
+
+/* Patients Grid */
+.patients-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.patient-card {
+    background: white;
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    padding: 0.75rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
     box-shadow: var(--shadow-sm);
 }
 
-.note-area {
-    width: 100%;
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 0.5rem 0.65rem;
-    font-size: 0.9rem;
-    background: #fff;
-    resize: none;
-    min-height: 96px;
+.patient-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-color);
 }
 
+.patient-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-primary);
+}
+
+.patient-card-header .patient-info {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.patient-avatar.large {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: var(--primary-color);
+    flex-shrink: 0;
+}
+
+.patient-card-header h3 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+}
+
+.patient-card-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+}
+
+.info-row .label {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.patient-card-footer {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.patient-card-footer .btn {
+    flex: 1;
+}
+
+/* Pills */
 .pill-row {
     display: flex;
     gap: 0.4rem;
     flex-wrap: wrap;
+    margin-top: 0.25rem;
 }
 
 .pill {
@@ -106,24 +194,25 @@ body { background: var(--bg-primary); }
     border: 1px solid var(--border-color);
 }
 
-.pill.info { color: var(--info-color); border-color: rgba(59, 130, 246, 0.25); }
-.pill.success { color: var(--success-color); border-color: rgba(16, 185, 129, 0.25); }
-
-.mini-list {
-    display: grid;
-    gap: 0.35rem;
-    margin-top: 0.5rem;
-    color: var(--text-secondary);
+.pill.info { 
+    color: var(--info-color); 
+    background: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.25); 
 }
 
-.action-row {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
+.pill.success { 
+    color: var(--success-color); 
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.25); 
 }
 
-.top-gap { margin-top: 0.75rem; }
+.pill.warning { 
+    color: var(--warning-color); 
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.25); 
+}
 
+/* AI Analiza Card */
 .ai-analiza-card {
     background: linear-gradient(180deg, #e7f3ff 0%, #f5faff 100%);
     border: 1px solid var(--border-color);
@@ -151,8 +240,31 @@ body { background: var(--bg-primary); }
     font-size: 0.9rem;
 }
 
+.mini-list {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.quick-action-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+@media (max-width: 1400px) {
+    .patients-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 1200px) {
-    .main-content { grid-template-columns: 1fr; }
-    .compact-grid { grid-template-columns: 1fr; }
-    .action-row { flex-wrap: wrap; }
+    .main-content { 
+        grid-template-columns: 1fr; 
+    }
+    
+    .patients-grid { 
+        grid-template-columns: 1fr; 
+    }
 }

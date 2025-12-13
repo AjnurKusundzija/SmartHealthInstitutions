@@ -3,44 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Medicinski Portal - Osoblje</title>
+    <title>Nadzorna ploča - Medicinski Portal</title>
     <link rel="stylesheet" href="../css/medical-staff-styles.css">
 </head>
 <body>
-    <!-- Header -->
     <header class="header">
         <div class="header-content">
             <div class="logo">
                 <svg width="40" height="40" viewBox="0 0 120 120" fill="none">
-                    <!-- Heart shape -->
                     <path d="M60 100 C60 100 20 75 20 50 C20 35 30 25 42 25 C50 25 57 30 60 37 C63 30 70 25 78 25 C90 25 100 35 100 50 C100 75 60 100 60 100 Z" 
-                          fill="#E63946" stroke="none"/>
-                    
-                    <!-- White cross on heart -->
+                          fill="#E63946"/>
                     <rect x="54" y="40" width="12" height="35" fill="white" rx="2"/>
                     <rect x="42.5" y="51.5" width="35" height="12" fill="white" rx="2"/>
-                    
-                    <!-- Left hand (light skin tone) -->
-                    <path d="M30 70 Q25 73 22 78 L18 82 Q15 85 17 88 Q19 91 22 88 L28 82 Q32 78 35 75 L38 72 Q40 70 38 68 Q36 66 34 68 Z" 
-                          fill="#F4C4A7" stroke="#E0A080" stroke-width="1"/>
-                    <ellipse cx="25" cy="75" rx="3" ry="4" fill="#F4C4A7"/>
-                    
-                    <!-- Right hand (light skin tone) -->
-                    <path d="M90 70 Q95 73 98 78 L102 82 Q105 85 103 88 Q101 91 98 88 L92 82 Q88 78 85 75 L82 72 Q80 70 82 68 Q84 66 86 68 Z" 
-                          fill="#F4C4A7" stroke="#E0A080" stroke-width="1"/>
-                    <ellipse cx="95" cy="75" rx="3" ry="4" fill="#F4C4A7"/>
-                    
-                    <!-- Fingers details -->
-                    <path d="M20 80 Q18 82 18 84" stroke="#E0A080" stroke-width="0.8" fill="none"/>
-                    <path d="M100 80 Q102 82 102 84" stroke="#E0A080" stroke-width="0.8" fill="none"/>
                 </svg>
                 <h1>PametneZdravstveneUstanove-KS</h1>
             </div>
             <nav class="nav">
-                <a href="#" class="nav-link active">Nadzorna ploča</a>
-                <a href="#" class="nav-link">Pacijenti</a>
-                <a href="#" class="nav-link">Zakazivanja</a>
-                <a href="#" class="nav-link">Izvještaji</a>
+                <a href="medical-staff-interface.html" class="nav-link active">Nadzorna ploča</a>
+                <a href="novi-termin.html" class="nav-link">Termini</a>
+                <a href="novi-pacijent.html" class="nav-link">Pacijenti</a>
+                <a href="novi-izvjestaj.html" class="nav-link">Izvještaji</a>
             </nav>
             <div class="user-info">
                 <div class="notifications">
@@ -66,9 +48,7 @@
         </div>
     </header>
 
-    <!-- Main Content -->
     <main class="main-content">
-        <!-- Sidebar -->
         <aside class="sidebar">
             <div class="sidebar-section">
                 <h3>Brzi pristup</h3>
@@ -161,9 +141,7 @@
             </div>
         </aside>
 
-        <!-- Content Area -->
         <div class="content-area">
-            <!-- Stats Cards -->
             <section class="stats-grid">
                 <div class="stat-card blue">
                     <div class="stat-icon">
@@ -224,7 +202,6 @@
                 </div>
             </section>
 
-            <!-- Današnji termini -->
             <section class="section">
                 <div class="section-header">
                     <h2>Današnji termini</h2>
@@ -309,7 +286,6 @@
                 </div>
             </section>
 
-            <!-- Nedavni pacijenti -->
             <section class="section">
                 <div class="section-header">
                     <h2>Nedavni pacijenti</h2>
@@ -414,9 +390,7 @@
             </section>
         </div>
 
-        <!-- Right Sidebar -->
         <aside class="right-sidebar">
-            <!-- Obavijesti -->
             <div class="widget">
                 <h3>Obavijesti</h3>
                 <div class="notifications-list">
@@ -461,7 +435,6 @@
                 </div>
             </div>
 
-            <!-- Brzi unos -->
             <div class="widget">
                 <h3>Brzi unos</h3>
                 <div class="quick-actions">
@@ -491,7 +464,6 @@
                 </div>
             </div>
 
-            <!-- Moj raspored -->
             <div class="widget">
                 <h3>Moj raspored</h3>
                 <div class="schedule">

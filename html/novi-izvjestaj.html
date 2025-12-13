@@ -1,47 +1,43 @@
 ﻿<!DOCTYPE html>
 <html lang="hr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Novi izvještaj - Medicinski Portal</title>
+    <title>Izvještaji - Medicinski Portal</title>
     <link rel="stylesheet" href="../css/medical-staff-styles.css">
     <link rel="stylesheet" href="../css/novi-izvjestaj.css">
 </head>
-
 <body>
     <header class="header">
         <div class="header-content">
             <div class="logo">
                 <svg width="40" height="40" viewBox="0 0 120 120" fill="none">
-                    <path
-                        d="M60 100 C60 100 20 75 20 50 C20 35 30 25 42 25 C50 25 57 30 60 37 C63 30 70 25 78 25 C90 25 100 35 100 50 C100 75 60 100 60 100 Z"
-                        fill="#E63946" />
-                    <rect x="54" y="40" width="12" height="35" fill="white" rx="2" />
-                    <rect x="42.5" y="51.5" width="35" height="12" fill="white" rx="2" />
+                    <path d="M60 100 C60 100 20 75 20 50 C20 35 30 25 42 25 C50 25 57 30 60 37 C63 30 70 25 78 25 C90 25 100 35 100 50 C100 75 60 100 60 100 Z" 
+                          fill="#E63946"/>
+                    <rect x="54" y="40" width="12" height="35" fill="white" rx="2"/>
+                    <rect x="42.5" y="51.5" width="35" height="12" fill="white" rx="2"/>
                 </svg>
                 <h1>PametneZdravstveneUstanove-KS</h1>
             </div>
             <nav class="nav">
                 <a href="medical-staff-interface.html" class="nav-link">Nadzorna ploča</a>
-                <a href="#" class="nav-link">Pacijenti</a>
-                <a href="#" class="nav-link">Zakazivanja</a>
-                <a href="#" class="nav-link active">Izvještaji</a>
+                <a href="novi-termin.html" class="nav-link">Termini</a>
+                <a href="novi-pacijent.html" class="nav-link">Pacijenti</a>
+                <a href="novi-izvjestaj.html" class="nav-link active">Izvještaji</a>
             </nav>
             <div class="user-info">
                 <div class="notifications">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
                     </svg>
                     <span class="badge">3</span>
                 </div>
                 <div class="user-profile">
                     <div class="user-avatar">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                            <circle cx="12" cy="7" r="4" />
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
                         </svg>
                     </div>
                     <div class="user-details">
@@ -59,42 +55,27 @@
                 <h3>Brzi pristup</h3>
                 <ul class="menu">
                     <li class="menu-item">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <rect x="3" y="3" width="7" height="7" />
-                            <rect x="14" y="3" width="7" height="7" />
-                            <rect x="14" y="14" width="7" height="7" />
-                            <rect x="3" y="14" width="7" height="7" />
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
                         </svg>
                         Nadzorna ploča
                     </li>
                     <li class="menu-item">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                            <circle cx="9" cy="7" r="4" />
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
                         </svg>
-                        Pacijenti
-                    </li>
-                    <li class="menu-item">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                            <line x1="16" y1="2" x2="16" y2="6" />
-                            <line x1="8" y1="2" x2="8" y2="6" />
-                            <line x1="3" y1="10" x2="21" y2="10" />
-                        </svg>
-                        Termini
+                        Novi izvještaj
                     </li>
                     <li class="menu-item active">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                            <polyline points="14 2 14 8 20 8" />
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12h6M9 16h6M10 6h4M3 6h2M3 10h2M3 14h2M3 18h2M21 6h-2M21 10h-2M21 14h-2M21 18h-2"/>
+                            <rect x="5" y="2" width="14" height="20" rx="2"/>
                         </svg>
-                        Izvještaji
+                        Godišnji izvještaj
                     </li>
                 </ul>
             </div>
@@ -106,8 +87,8 @@
                         <span class="stat-value">6 izvj.</span>
                     </div>
                     <div class="stat-item">
-                        <span class="stat-label">Na čekanju</span>
-                        <span class="stat-value">2</span>
+                        <span class="stat-label">Mjesečno</span>
+                        <span class="stat-value">184</span>
                     </div>
                 </div>
             </div>
@@ -115,19 +96,17 @@
                 <h3>AI Analiza</h3>
                 <div class="ai-card">
                     <div class="ai-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                            <path d="M2 17l10 5 10-5" />
-                            <path d="M2 12l10 5 10-5" />
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
                         </svg>
                     </div>
                     <p class="ai-text">Predložene sekcije već popunjene iz prethodnih nalaza.</p>
                     <button class="ai-btn">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <circle cx="11" cy="11" r="8" />
-                            <path d="m21 21-4.35-4.35" />
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
                         </svg>
                         Otvori nacrt
                     </button>
@@ -136,116 +115,278 @@
         </aside>
 
         <div class="content-area">
-            <section class="page-header section">
-                <div class="section-header">
-                    <div>
-                        <h2>Brzi medicinski izvještaj</h2>
-                        <p class="sub-text">Sažetak ključnih nalaza bez skrolanja</p>
-                    </div>
-                    <div class="badge-row">
-                        <span class="status-badge active">Pacijent: Emir Softić</span>
-                        <span class="status-badge monitoring">MBO: 12345678</span>
-                    </div>
-                </div>
-                <div class="compact-grid">
-                    <div class="input-stack">
-                        <label>Tip izvještaja</label>
-                        <select class="input-control">
-                            <option>Kontrolni pregled</option>
-                            <option>Specijalistički</option>
-                            <option>Hospitalizacija</option>
-                        </select>
-                    </div>
-                    <div class="input-stack">
-                        <label>Datum</label>
-                        <input class="input-control" type="date" value="2025-12-10">
-                    </div>
-                    <div class="input-stack">
-                        <label>Nosilac tima</label>
-                        <input class="input-control" type="text" value="Dr. Amina Hadžić">
-                    </div>
-                    <div class="input-stack">
-                        <label>Kontrola</label>
-                        <select class="input-control">
-                            <option>Nije zakazana</option>
-                            <option>Za 7 dana</option>
-                            <option>Za 30 dana</option>
-                        </select>
-                    </div>
+            <!-- Tabs -->
+            <section class="section">
+                <div class="tabs-container">
+                    <button class="tab-btn active">Pojedinačni izvještaj</button>
+                    <button class="tab-btn">Godišnji izvještaj ustanove</button>
                 </div>
             </section>
 
-            <section class="section">
-                <div class="section-header">
-                    <h2>Glavni nalazi</h2>
-                    <span class="stat-change neutral">Sažeta verzija</span>
-                </div>
-                <div class="compact-grid">
-                    <div class="note-card">
-                        <h4>Razlog dolaska</h4>
-                        <textarea class="note-area" rows="2"
-                            placeholder="Kratak opis simptoma">Kontrola pritiska, povremene glavobolje.</textarea>
-                    </div>
-                    <div class="note-card">
-                        <h4>Anamneza</h4>
-                        <textarea class="note-area" rows="2"
-                            placeholder="Historija bolesti">Hipertenzija, bez novijih hospitalizacija.</textarea>
-                    </div>
-                    <div class="note-card">
-                        <h4>Dijagnoza</h4>
-                        <input class="input-control" type="text" value="I10 - Esencijalna hipertenzija">
-                        <div class="pill-row">
-                            <span class="pill">Glavna</span>
-                            <span class="pill">Bez komplikacija</span>
+            <!-- Tab 1: Pojedinačni izvještaj -->
+            <div class="tab-content active">
+                <section class="page-header section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Brzi medicinski izvještaj</h2>
+                            <p class="sub-text">Sažetak ključnih nalaza bez skrolanja</p>
+                        </div>
+                        <div class="badge-row">
+                            <span class="status-badge active">Pacijent: Emir Softić</span>
+                            <span class="status-badge monitoring">MBO: 12345678</span>
                         </div>
                     </div>
-                    <div class="note-card">
-                        <h4>Plan terapije</h4>
-                        <textarea class="note-area" rows="2"
-                            placeholder="Terapija i preporuke">Povećati ACE inhibitor, pratiti tlak 2x dnevno.</textarea>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section">
-                <div class="section-header">
-                    <h2>Potvrde</h2>
-                    <div class="action-row">
-                        <button class="btn btn-outline">Sačuvaj nacrt</button>
-                        <button class="btn btn-success">Potpiši i pošalji</button>
-                    </div>
-                </div>
-                <div class="pill-row">
-                    <span class="pill success">Laboratorija: uredno</span>
-                    <span class="pill warning">Praćenje krvnog pritiska</span>
-                    <span class="pill info">Kontrola za 30 dana</span>
-                </div>
-            </section>
-
-            <section class="section">
-                <div class="section-header">
-                    <h2>Brza kontrola</h2>
-                    <span class="status-badge monitoring">Kontrolna lista</span>
-                </div>
-                <div class="compact-grid">
-                    <div class="note-card">
-                        <h4>Obavezne stavke</h4>
-                        <ul class="checklist">
-                            <li><span class="badge-soft success">✔</span> Dijagnoza unesena</li>
-                            <li><span class="badge-soft success">✔</span> Terapija upisana</li>
-                            <li><span class="badge-soft warning">!</span> Dodati laboratorijski nalaz</li>
-                        </ul>
-                    </div>
-                    <div class="note-card">
-                        <h4>Plan kontrole</h4>
-                        <div class="pill-row">
-                            <span class="pill info">Kontrola za 30 dana</span>
-                            <span class="pill warning">Kontakt telefonom</span>
+                    <div class="compact-grid">
+                        <div class="input-stack">
+                            <label>Tip izvještaja</label>
+                            <select class="input-control">
+                                <option>Kontrolni pregled</option>
+                                <option>Specijalistički</option>
+                                <option>Hospitalizacija</option>
+                            </select>
                         </div>
-                        <p class="sub-text">Pacijenta obavijestiti 24h ranije i ponijeti mjerne rezultate.</p>
+                        <div class="input-stack">
+                            <label>Datum</label>
+                            <input class="input-control" type="date" value="2025-12-10">
+                        </div>
+                        <div class="input-stack">
+                            <label>Nosilac tima</label>
+                            <input class="input-control" type="text" value="Dr. Amina Hadžić">
+                        </div>
+                        <div class="input-stack">
+                            <label>Kontrola</label>
+                            <select class="input-control">
+                                <option>Nije zakazana</option>
+                                <option>Za 7 dana</option>
+                                <option>Za 30 dana</option>
+                            </select>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
+
+                <section class="section">
+                    <div class="section-header">
+                        <h2>Glavni nalazi</h2>
+                        <span class="stat-change neutral">Sažeta verzija</span>
+                    </div>
+                    <div class="compact-grid">
+                        <div class="note-card">
+                            <h4>Razlog dolaska</h4>
+                            <textarea class="note-area" rows="2" placeholder="Kratak opis simptoma">Kontrola pritiska, povremene glavobolje.</textarea>
+                        </div>
+                        <div class="note-card">
+                            <h4>Anamneza</h4>
+                            <textarea class="note-area" rows="2" placeholder="Historija bolesti">Hipertenzija, bez novijih hospitalizacija.</textarea>
+                        </div>
+                        <div class="note-card">
+                            <h4>Dijagnoza</h4>
+                            <input class="input-control" type="text" value="I10 - Esencijalna hipertenzija">
+                            <div class="pill-row">
+                                <span class="pill">Glavna</span>
+                                <span class="pill">Bez komplikacija</span>
+                            </div>
+                        </div>
+                        <div class="note-card">
+                            <h4>Plan terapije</h4>
+                            <textarea class="note-area" rows="2" placeholder="Terapija i preporuke">Povećati ACE inhibitor, pratiti tlak 2x dnevno.</textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <div class="section-header">
+                        <h2>Potvrde</h2>
+                        <div class="action-row">
+                            <button class="btn btn-outline">Sačuvaj nacrt</button>
+                            <button class="btn btn-success">Potpiši i pošalji</button>
+                        </div>
+                    </div>
+                    <div class="pill-row">
+                        <span class="pill success">Laboratorija: uredno</span>
+                        <span class="pill warning">Praćenje krvnog pritiska</span>
+                        <span class="pill info">Kontrola za 30 dana</span>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Tab 2: Godišnji izvještaj -->
+            <div class="tab-content">
+                <section class="section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Generisanje godišnjeg izvještaja</h2>
+                            <p class="sub-text">Kompletan pregled rada zdravstvene ustanove</p>
+                        </div>
+                        <span class="status-badge active">Automatski generisan</span>
+                    </div>
+                    <div class="compact-grid">
+                        <div class="input-stack">
+                            <label>Godina izvještaja</label>
+                            <select class="input-control">
+                                <option>2025</option>
+                                <option>2024</option>
+                                <option>2023</option>
+                            </select>
+                        </div>
+                        <div class="input-stack">
+                            <label>Tip izvještaja</label>
+                            <select class="input-control">
+                                <option>Kompletan godišnji</option>
+                                <option>Finansijski</option>
+                                <option>Statistički</option>
+                                <option>Kvalitet usluga</option>
+                            </select>
+                        </div>
+                        <div class="input-stack">
+                            <label>Format</label>
+                            <select class="input-control">
+                                <option>PDF dokument</option>
+                                <option>Excel tabela</option>
+                                <option>Word dokument</option>
+                            </select>
+                        </div>
+                        <div class="input-stack">
+                            <label>Odgovorno lice</label>
+                            <input class="input-control" type="text" value="Dr. Amina Hadžić">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <div class="section-header">
+                        <h2>Ključni pokazatelji (2025)</h2>
+                    </div>
+                    <div class="stats-grid-report">
+                        <div class="report-stat-card blue">
+                            <div class="report-stat-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Ukupno pacijenata</h4>
+                                <p class="stat-number">12,847</p>
+                                <span class="stat-change positive">+18% od prošle godine</span>
+                            </div>
+                        </div>
+
+                        <div class="report-stat-card green">
+                            <div class="report-stat-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Obavljenih pregleda</h4>
+                                <p class="stat-number">45,320</p>
+                                <span class="stat-change positive">+22% od prošle godine</span>
+                            </div>
+                        </div>
+
+                        <div class="report-stat-card orange">
+                            <div class="report-stat-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Izdatih izvještaja</h4>
+                                <p class="stat-number">8,945</p>
+                                <span class="stat-change positive">+15% od prošle godine</span>
+                            </div>
+                        </div>
+
+                        <div class="report-stat-card purple">
+                            <div class="report-stat-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v6l4 2"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Prosječno vrijeme čekanja</h4>
+                                <p class="stat-number">18 min</p>
+                                <span class="stat-change positive">-12% od prošle godine</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <div class="section-header">
+                        <h2>Sekcije izvještaja</h2>
+                        <span class="status-badge monitoring">Prilagodi sadržaj</span>
+                    </div>
+                    <div class="report-sections">
+                        <label class="section-checkbox">
+                            <input type="checkbox" checked>
+                            <div class="section-info">
+                                <h4>Osnovni podaci o ustanovi</h4>
+                                <p>Identifikacijski podaci, kontakt, organizaciona struktura</p>
+                            </div>
+                        </label>
+                        <label class="section-checkbox">
+                            <input type="checkbox" checked>
+                            <div class="section-info">
+                                <h4>Statistika pacijenata</h4>
+                                <p>Demografski podaci, broj pacijenata, trendovi</p>
+                            </div>
+                        </label>
+                        <label class="section-checkbox">
+                            <input type="checkbox" checked>
+                            <div class="section-info">
+                                <h4>Medicinski pokazatelji</h4>
+                                <p>Pregledi, dijagnoze, terapije, hospitalizacije</p>
+                            </div>
+                        </label>
+                        <label class="section-checkbox">
+                            <input type="checkbox" checked>
+                            <div class="section-info">
+                                <h4>Finansijski pregled</h4>
+                                <p>Prihodi, troškovi, budžet, investicije</p>
+                            </div>
+                        </label>
+                        <label class="section-checkbox">
+                            <input type="checkbox">
+                            <div class="section-info">
+                                <h4>Kvalitet usluga</h4>
+                                <p>Zadovoljstvo pacijenata, ocjene, poboljšanja</p>
+                            </div>
+                        </label>
+                        <label class="section-checkbox">
+                            <input type="checkbox">
+                            <div class="section-info">
+                                <h4>Kadrovski resursi</h4>
+                                <p>Broj zaposlenih, edukacije, specijalizacije</p>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <div class="section-header">
+                        <h2>Generisanje</h2>
+                        <div class="action-row">
+                            <button class="btn btn-outline">Pregled prije generisanja</button>
+                            <button class="btn btn-success">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                Generiši i preuzmi
+                            </button>
+                        </div>
+                    </div>
+                    <div class="pill-row">
+                        <span class="pill info">Vrijeme generisanja: ~3-5 min</span>
+                        <span class="pill success">Automatski potpisan</span>
+                        <span class="pill warning">Obaveštenje svim odgovornim licima</span>
+                    </div>
+                </section>
+            </div>
         </div>
 
         <aside class="right-sidebar">
@@ -253,10 +394,9 @@
                 <h3>Pacijent</h3>
                 <div class="patient-info">
                     <div class="patient-avatar">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                            <circle cx="12" cy="7" r="4" />
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
                         </svg>
                     </div>
                     <div>
@@ -280,57 +420,21 @@
                 </div>
             </div>
 
-            <div class="widget">
-                <h3>Podsjetnici</h3>
-                <div class="notifications-list">
-                    <div class="notification-item">
-                        <div class="notification-icon">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <line x1="12" y1="1" x2="12" y2="23" />
-                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-                            </svg>
-                        </div>
-                        <div class="notification-content">
-                            <p><strong>Recept</strong></p>
-                            <p>Produžiti terapiju</p>
-                        </div>
-                    </div>
-                    <div class="notification-item">
-                        <div class="notification-icon">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <circle cx="12" cy="12" r="10" />
-                                <polyline points="12 6 12 12 16 14" />
-                            </svg>
-                        </div>
-                        <div class="notification-content">
-                            <p><strong>Kontrola</strong></p>
-                            <p>Termin u 14:30</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </aside>
-
-        <aside class="right-sidebar">
             <div class="widget ai-analiza">
                 <h3>AI Analiza</h3>
                 <div class="ai-analiza-card">
                     <div class="ai-analiza-icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <path d="M12 2 2 7l10 5 10-5-10-5z" />
-                            <path d="M2 17l10 5 10-5" />
-                            <path d="M2 12l10 5 10-5" />
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2 2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
                         </svg>
                     </div>
                     <p>Predložene sekcije već popunjene iz prethodnih nalaza.</p>
                     <button class="btn btn-primary btn-wide">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <circle cx="11" cy="11" r="8" />
-                            <path d="m21 21-4.35-4.35" />
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
                         </svg>
                         Otvori nacrt
                     </button>
@@ -338,6 +442,21 @@
             </div>
         </aside>
     </main>
-</body>
 
+    <script>
+        // Tab switching functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach((btn, index) => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                btn.classList.add('active');
+                tabContents[index].classList.add('active');
+            });
+        });
+    </script>
+</body>
 </html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moji Izvještaji - Pacijent Portal</title>
+    <link rel="stylesheet" href="../css/medical-staff-styles.css">
+    <style>
+        .report-btn-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .report-btn-card {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.05) 0%, rgba(59, 130, 246, 0.05) 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .report-btn-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-color);
+            box-shadow: 0 8px 24px rgba(0, 102, 204, 0.15);
+        }
+        .report-btn-card.smartwatch {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(59, 130, 246, 0.08) 100%);
+        }
+        .report-btn-card.smartwatch:hover {
+            border-color: var(--success-color);
+        }
+        .report-btn-card.ai {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(99, 102, 241, 0.08) 100%);
+        }
+        .report-btn-card.therapy {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(251, 191, 36, 0.08) 100%);
+        }
+        .report-btn-card.therapy:hover {
+            border-color: var(--warning-color);
+        }
+        .report-btn-card.pharmacy {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(251, 113, 133, 0.08) 100%);
+        }
+        .report-btn-card.pharmacy:hover {
+            border-color: var(--danger-color);
+        }
+        .report-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.25rem;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .report-icon svg {
+            width: 40px;
+            height: 40px;
+            stroke: var(--primary-color);
+        }
+        .report-btn-card.smartwatch .report-icon svg {
+            stroke: var(--success-color);
+        }
+        .report-btn-card.therapy .report-icon svg {
+            stroke: var(--warning-color);
+        }
+        .report-btn-card.pharmacy .report-icon svg {
+            stroke: var(--danger-color);
+        }
+        .report-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        .report-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 1.25rem;
+        }
+        .report-generate-btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .report-generate-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+        .report-btn-card.smartwatch .report-generate-btn {
+            background: var(--success-color);
+        }
+        .report-btn-card.smartwatch .report-generate-btn:hover {
+            background: #059669;
+        }
+        .report-btn-card.therapy .report-generate-btn {
+            background: var(--warning-color);
+        }
+        .report-btn-card.therapy .report-generate-btn:hover {
+            background: #d97706;
+        }
+        .report-btn-card.pharmacy .report-generate-btn {
+            background: var(--danger-color);
+        }
+        .report-btn-card.pharmacy .report-generate-btn:hover {
+            background: #dc2626;
+        }
+        .badge-65 {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--danger-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 120 120" fill="none">
+                    <path d="M60 100 C60 100 20 75 20 50 C20 35 30 25 42 25 C50 25 57 30 60 37 C63 30 70 25 78 25 C90 25 100 35 100 50 C100 75 60 100 60 100 Z" 
+                          fill="#E63946"/>
+                    <rect x="54" y="40" width="12" height="35" fill="white" rx="2"/>
+                    <rect x="42.5" y="51.5" width="35" height="12" fill="white" rx="2"/>
+                </svg>
+                <h1>PametneZdravstveneUstanove-KS</h1>
+            </div>
+            <nav class="nav">
+                <a href="patient-dashboard.html" class="nav-link">Nadzorna ploča</a>
+                <a href="patient-termini.html" class="nav-link">Termini</a>
+                <a href="patient-recepti.html" class="nav-link">Recepti</a>
+                <a href="#" class="nav-link active">Izvještaji</a>
+                <a href="patient-ai-analiza.html" class="nav-link">AI Analiza</a>
+            </nav>
+            <div class="user-info">
+                <div class="notifications">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    <span class="badge">2</span>
+                </div>
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name">Emir Softić</span>
+                        <span class="user-role">Pacijent</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Brzi pristup</h3>
+                <ul class="menu">
+                    <li class="menu-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        Nadzorna ploča
+                    </li>
+                    <li class="menu-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        Moji termini
+                    </li>
+                    <li class="menu-item active">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                        Izvještaji
+                    </li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <h3>Statistika</h3>
+                <div class="stats-card">
+                    <div class="stat-item">
+                        <span class="stat-label">Ukupno</span>
+                        <span class="stat-value">12</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Ovaj mjesec</span>
+                        <span class="stat-value">3</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="content-area">
+            <section class="section">
+                <div class="section-header">
+                    <div>
+                        <h2>Generiši izvještaje</h2>
+                        <p class="sub-text">Odaberite tip izvještaja koji želite generisati</p>
+                    </div>
+                </div>
+                
+                <div class="report-btn-grid">
+                    <!-- Smartwatch Report -->
+                    <div class="report-btn-card smartwatch">
+                        <div class="report-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="4" width="6" height="16" rx="1"/>
+                                <path d="M9 9h6"/>
+                                <path d="M9 13h6"/>
+                            </svg>
+                        </div>
+                        <h3 class="report-title">Izvještaj pametnog sata</h3>
+                        <p class="report-description">
+                            Generirajte detaljni izvještaj sa podacima vašeg pametnog sata - puls, koracii, san, aktivnost.
+                        </p>
+                        <button class="report-generate-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Generiši izvještaj
+                        </button>
+                    </div>
+
+                    <!-- AI Analysis Report -->
+                    <div class="report-btn-card ai">
+                        <div class="report-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5"/>
+                                <path d="M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <h3 class="report-title">AI analiza nalaza</h3>
+                        <p class="report-description">
+                            Dobijte AI analizu vaših medicinskih nalaza sa preporukama i trendovima u razumljivom obliku.
+                        </p>
+                        <button class="report-generate-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Generiši analizu
+                        </button>
+                    </div>
+
+                    <!-- Therapy Reminder -->
+                    <div class="report-btn-card therapy">
+                        <div class="report-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <h3 class="report-title">Podsjetnik o terapiji</h3>
+                        <p class="report-description">
+                            Generirajte personalizovani podsjetnik za uzimanje lijekova sa rasporedom i uputama.
+                        </p>
+                        <button class="report-generate-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Generiši podsjetnik
+                        </button>
+                    </div>
+
+                    <!-- Pharmacy Order (65+) -->
+                    <div class="report-btn-card pharmacy">
+                        <span class="badge-65">65+</span>
+                        <div class="report-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                <line x1="3" y1="6" x2="21" y2="6"/>
+                                <path d="M16 10a4 4 0 0 1-8 0"/>
+                            </svg>
+                        </div>
+                        <h3 class="report-title">Online narudžba lijekova</h3>
+                        <p class="report-description">
+                            Naručite lijekove online sa dostavljenom na kućnu adresu. Dostupno za pacijente 65+.
+                        </p>
+                        <button class="report-generate-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="21" r="1"/>
+                                <circle cx="20" cy="21" r="1"/>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                            </svg>
+                            Otvori narudžbu
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2>Nedavni izvještaji</h2>
+                    <span class="status-badge active">Posljednjih 30 dana</span>
+                </div>
+                <div class="table-container">
+                    <table class="patients-table">
+                        <thead>
+                            <tr>
+                                <th>Tip izvještaja</th>
+                                <th>Datum generisanja</th>
+                                <th>Status</th>
+                                <th>Akcije</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success-color)" stroke-width="2">
+                                            <rect x="9" y="4" width="6" height="16" rx="1"/>
+                                        </svg>
+                                        <strong>Pametni sat</strong>
+                                    </div>
+                                </td>
+                                <td>08.12.2025</td>
+                                <td><span class="status-badge active">Dostupno</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline">Preuzmi PDF</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2">
+                                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                        </svg>
+                                        <strong>AI Analiza</strong>
+                                    </div>
+                                </td>
+                                <td>05.12.2025</td>
+                                <td><span class="status-badge active">Dostupno</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline">Preuzmi PDF</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--warning-color)" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"/>
+                                        </svg>
+                                        <strong>Podsjetnik terapija</strong>
+                                    </div>
+                                </td>
+                                <td>01.12.2025</td>
+                                <td><span class="status-badge active">Dostupno</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline">Preuzmi PDF</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <aside class="right-sidebar">
+            <div class="widget">
+                <h3>Pomoć</h3>
+                <p class="sub-text" style="margin-bottom: 1rem;">Trebate pomoć sa izvještajima?</p>
+                <div class="quick-actions">
+                    <button class="quick-action-btn">Video tutorial</button>
+                    <button class="quick-action-btn">Kontakt podrška</button>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h3>Važne napomene</h3>
+                <div class="mini-list">
+                    <span>✓ Izvještaji su dostupni u PDF formatu</span>
+                    <span>✓ Podaci se osvježavaju svaki dan</span>
+                    <span>✓ Možete podijeliti sa svojim lijkarom</span>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h3>Online narudžba (65+)</h3>
+                <p class="sub-text">Besplatna dostava lijekova za pacijente starije od 65 godina.</p>
+            </div>
+        </aside>
+    </main>
+</body>
+</html>
